@@ -1,0 +1,61 @@
+#!/bin/bash
+
+##PBS -P af49
+#PBS -P ek9
+##PBS -P jh65
+
+#PBS -l storage=scratch/af49
+#PBS -q normal
+#PBS -l walltime=48:00:00
+#PBS -l mem=200GB
+#PBS -l ncpus=144
+#PBS -l software=ramses_oagertz_agama_grav_dice_wh3d
+#PBS -l wd
+
+#PBS -o /scratch/af49/ttg562/vg-gm_z1_gh5_int/run_logs/
+#PBS -e /scratch/af49/ttg562/vg-gm_z1_gh5_int/run_logs/
+
+################################
+## AUTOMATIC RESUBMISSION
+
+## NOTES:
+## To launch a fresh simulation:
+## $> qsub vg-gm_z1_gh5_int.pbs
+## To manually resume an existing simulation:
+## $> qsub -v RESTART=1 vg-gm_z1_gh5_int.pbs
+
+## NRESTART and MAX_RESTARTS  arbitrary and customisable
+NRESTART=1000
+MAX_RESTARTS=10
+RESTART=${RESTART:-0}
+
+## Job information
+
+echo "PBS job ID: $PBS_JOBID"
+echo "Restart counter: $RESTART / $MAX_RESTARTS"
+echo "Start time: $(date)"
+
+## Automatic resubmission
+
+if (( RESTART < MAX_RESTARTS )); then
+    echo "Submitting successor job:"
+    qsub -W depend=afterany:$PBS_JOBID \
+         -v RESTART=$((RESTART+1)) \
+         vg-gm_z1_gh5_int.pbs \
+         || echo "WARNING: Resubmission failed!" >&2
+else
+    echo "Maximum number of restarts reached."
+fi
+
+## Application and namelist
+
+EXEC=/home/562/ttg562/ramses_fork/bin_alt/ramses_oagertz_agama_grav_dice_wh3d
+NML=/home/562/ttg562/ramses_fork/patch/tepper/namelist/vg-gm_z1_gh5_int.nml
+
+## Run application
+
+if (( RESTART == 0 )); then
+    mpirun "$EXEC" "$NML"
+else
+    mpirun "$EXEC" "$NML" "$NRESTART"
+fi
