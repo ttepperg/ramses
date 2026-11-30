@@ -249,6 +249,11 @@ subroutine gravana(x,f,dx,ncell)
     ! IMPORTANT: May need to use dt_agama rather than t_agama -> TO CHECK
     t_index = find_closest_t(t_agama,t_Myr)
 
+    if(myid==1.and.agama_debug)then
+       write(*,*) 't_index, t_Myr, t_agama(t_index), t_diff'
+       write(*,*) t_index, t_Myr, t_agama(t_index), t_diff
+     end if
+
     if (ABS(t_Myr - t_agama(t_index)).le.t_diff) then
 
         ! Define potential filename
