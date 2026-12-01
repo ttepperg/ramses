@@ -1,0 +1,13 @@
+Author
+    Dr. Thorsten Tepper Garcia
+
+Created
+    30 NOV 2026
+
+About
+
+    This directory contains an example of a script to submit a PBS job on a cluster. The script ensures the script is automatically restarted when / if the previous submitted job finishes.
+
+Usage
+
+    See in-script comments / documentation.
