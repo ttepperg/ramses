@@ -82,6 +82,8 @@ Once both commits are in place, do not run tests, builds, or simulations automat
 
 Choose a small coverage matrix from the discovered overlay candidates and the actual `PATCH` combinations in the custom Makefiles. Include a broad integration configuration and separate configurations for affected candidates that the broad one does not select. Makefiles share object and module outputs in `bin`; clean between configurations or use isolated build trees so stale artifacts do not hide configuration-specific errors. A passing run only covers optional code paths that were enabled and reached.
 
+For the next routine broad Oagertz check, prefer a non-restart configuration such as `Makefile_OAGERTZ_DICEPATCH_WH07`: the `dice_restart` overlay has unresolved issues. Add a targeted restart check when changed code affects restart behavior, and do not treat a successful restart as resolution of those issues.
+
 Record each completed check in [VERIFICATION_LOG.md](VERIFICATION_LOG.md). For every smoke run, pair the exact Makefile with the exact model or NML filename; also record the fork commit, result, duration/steps, and relevant feature flags, including whether restart and stars were exercised. Record compile-only checks with the model marked `not run`. Do not infer a missing model from a Makefile name or a suggested test case in `bin/README`.
 
 When verification runs on another system, record the commands and outcomes as user-reported results; do not describe them as locally run. Keep build/smoke evidence distinct from scientific validation and leave unresolved paths open in `TODO.md`.
