@@ -20,9 +20,9 @@
 
 ## NOTES:
 ## To launch a fresh simulation:
-## $> qsub vg-gm_z1_gh5_int.pbs
+## $> qsub "$HOME/scripts_pbs/vg-gm_z1_gh5_int.pbs"
 ## To manually resume an existing simulation:
-## $> qsub -v RESTART=1 vg-gm_z1_gh5_int.pbs
+## $> qsub -v RESTART=1 "$HOME/scripts_pbs/vg-gm_z1_gh5_int.pbs"
 
 ## NRESTART and MAX_RESTARTS  arbitrary and customisable
 NRESTART=1000
@@ -41,7 +41,7 @@ if (( RESTART < MAX_RESTARTS )); then
     echo "Submitting successor job:"
     qsub -W depend=afterany:$PBS_JOBID \
          -v RESTART=$((RESTART+1)) \
-         vg-gm_z1_gh5_int.pbs \
+         "$HOME/scripts_pbs/vg-gm_z1_gh5_int.pbs" \
          || echo "WARNING: Resubmission failed!" >&2
 else
     echo "Maximum number of restarts reached."

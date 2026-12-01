@@ -6,8 +6,27 @@ Created
 
 About
 
-    This directory contains an example of a script to submit a PBS job on a cluster. The script ensures the script is automatically restarted when / if the previous submitted job finishes.
+    This directory contains an example PBS script for running a RAMSES simulation on a cluster. At startup, it attempts to queue a successor job that runs after the current job ends, regardless of exit status, up to a configurable limit. Subsequent jobs pass a specified restart number to RAMSES. Adapt the resource requests, paths, executable, namelist, and restart settings for each simulation.
 
 Usage
 
-    See in-script comments / documentation.
+    Copy the script to $HOME/scripts_pbs on the cluster. Before submitting,
+    adapt the PBS directives and log paths, EXEC, NML, NRESTART,
+    MAX_RESTARTS, and the script filename in its qsub command. The full path
+    allows submission from a different working directory.
+
+    Start a new simulation:
+        qsub "$HOME/scripts_pbs/vg-gm_z1_gh5_int.pbs"
+
+    Manually resume an existing simulation:
+        qsub -v RESTART=1 "$HOME/scripts_pbs/vg-gm_z1_gh5_int.pbs"
+
+    RESTART counts resubmissions; it is not a RAMSES output number. Subsequent
+    jobs pass NRESTART to RAMSES as the highest output number to try. RAMSES
+    searches backward for an available output info file. This command-line
+    value overrides nrestart in the namelist.
+
+    Each job attempts to queue its successor at startup with an afterany
+    dependency. The successor can therefore run whether the current job
+    succeeds or fails, and even after the simulation has finished. The chain
+    continues up to MAX_RESTARTS unless it is cancelled or submission fails.
