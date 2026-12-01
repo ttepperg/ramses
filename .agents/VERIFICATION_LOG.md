@@ -5,5 +5,6 @@ Record completed upstream-update checks here so each Makefile can be traced to t
 | Date | Fork commit | Makefile | Model / NML | Check and result | Steps and exercised features | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-01 | not recorded | `Makefile_OAGERTZ_DICE_RESTARTPATCH_WH07` | `h_00_gh0_lr_ofe_wh_rs` | Compile passed; restart succeeded | Restart exercised; run length and star state not recorded | User-reported. Known `dice_restart` issues remain; see [README](../patch/tepper/oagertz/dice_restart/README). |
+| 2026-12-01 | not recorded | `Makefile_DICEMULTIPATCH_GAS` | `hbd_10_gd0_sink_4` | Compile passed; short run passed | Loaded and advanced a few steps; exact count and optional paths not recorded | User-reported. |
 
 For compile-only checks, use `not run` in the model column. For smoke or restart runs, include the exact model or NML filename, run length, and whether restart, stars, and relevant optional paths were exercised. A successful smoke run does not establish scientific correctness.
