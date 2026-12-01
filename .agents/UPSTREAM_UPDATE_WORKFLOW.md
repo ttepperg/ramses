@@ -63,6 +63,8 @@ After the upstream changes and compatibility concerns have been reviewed and the
 - Preserve existing fork-specific changes while resolving conflicts; report uncertain behavior rather than silently discarding it.
 - Review the merge result and commit it separately from all overlay changes.
 
+When the merge commit has been reviewed and pushing is authorized, push `dev` to `origin` before committing the overlay changes. This is the first of two pushes; `origin/dev` temporarily contains the upstream changes without the overlay compatibility update.
+
 Do not rebase the published `dev` branch unless explicitly directed. This fork has a history of merging `upstream/dev`, so a merge is generally the straightforward way to preserve that history.
 
 ## 6. Update overlays and build integration (second commit)
@@ -75,6 +77,8 @@ After the upstream merge, update overlays against the newly synchronized source.
 - Keep unrelated refactoring out of the upstream sync. Track cleanup work separately in `TODO.md`.
 - Update the affected patch README and [PATCHES.md](PATCHES.md) when behavior, dependencies, or known issues change. Preserve the README audit work as a distinct maintenance task where broader review is needed.
 - Review and commit the overlay changes separately from the upstream merge.
+
+After the overlay commit has been reviewed and pushing is authorized, push `dev` to `origin` a second time. The two pushes publish the two commits separately; do not combine them into one push for this workflow.
 
 ## 7. Verify when authorized
 

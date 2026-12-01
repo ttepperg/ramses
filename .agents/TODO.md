@@ -15,7 +15,7 @@
    - [ ] `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
    - [ ] `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
 8. [ ] Automate upstream-update inventory and compile coverage: take the upstream changed-path list, find candidate overlay copies throughout `patch/tepper` independently of Makefile references, then map candidates to representative custom Makefiles by `PATCH` composition. Build in isolated trees or clean between configurations because `bin` artifacts are shared, and capture per-configuration results. Keep model-specific smoke simulations manual until representative remote test cases and feature settings are defined.
-9. [ ] Discuss whether to package the upstream-update workflow as a Codex skill. Decide which steps can be scripted or guided, and keep scientific review, approval points, remote verification, and the two-commit update sequence explicit. Coordinate this with item 8 and keep the skill aligned with `UPSTREAM_UPDATE_WORKFLOW.md` rather than duplicating its instructions.
+9. [x] Discuss whether to package the upstream-update workflow as a Codex skill. Decision: defer the skill; point `AGENTS.md` to the detailed workflow and document the separate pushes there. Keep item 8 open for mechanical automation, and reconsider a thin skill if future updates reveal missed steps.
 
 ## Future tasks
 

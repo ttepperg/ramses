@@ -15,6 +15,9 @@ This file documents the purpose, implementation, and
 dependencies of the custom modifications, in addition to critcal unresolved issued (also documented in each patches README).
 
 ## Upstream update workflow
+Before starting an upstream update, read and follow
+.agents/UPSTREAM_UPDATE_WORKFLOW.md. The steps below are a summary.
+
 1. Inspect changes introduced upstream.
 2. Identify interactions with our custom patches.
 3. Explain any conflicts or compatibility concerns.
