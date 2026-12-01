@@ -6,6 +6,10 @@ Created
 
     Last Modified:
 
+    01 DEC 2026
+    Updated amr_parameters.f90 with upstream's mom2 feedback parameter declarations and defaults.
+    Updated init_amr.f90 to recalculate used_mem after restoring the free-grid count at restart.
+
     03 NOV 2026
     Updated init_amr.f90
     to the latest changes in the main Ramses repo

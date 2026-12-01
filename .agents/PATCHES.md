@@ -6,8 +6,8 @@ This document summarizes the custom patch set in `patch/tepper` and how it relat
 
 - Fork remote: `origin` → `git@github.com:ttepperg/ramses.git`.
 - Upstream remote: `upstream` → `https://github.com/ramses-organisation/ramses.git`.
-- Compared branch: local `dev` (`7981357`, after merging upstream), against local `upstream/dev` (`386c7742`, 9 November 2026).
-- Relevant common ancestor: `386c774258c5316418c5038c429e8dcb91e08832` (`Add more namelist checks for hydro parameters (#341)`). This commit is the current local `upstream/dev` tip and is included in the fork's merge commit.
+- Latest upstream sync reviewed: `upstream/dev` advanced from `386c7742` to `8c7e33fd` (30 November 2026) and was integrated into local `dev` by merge commit `14c21a93`.
+- The merged source and `upstream/dev` share `8c7e33fd` as their latest common ancestor; the fork's overlay changes are maintained separately.
 
 The branch history includes repeated merges from upstream. In the direct source comparison against `upstream/dev`, the only difference outside the patch and build additions is `pm/feedback.f90`: two supernova energy expressions are multiplied by `f_esn`. The current evidence establishes the code difference, but not its origin or whether it was intended as a fork-specific change; see [TODO.md](TODO.md), item 1. Do not assume it is a custom behavior until that is traced.
 
@@ -52,6 +52,8 @@ Subdirectories select combinations or variants:
 
 The standalone and DICE Oagertz particle-tree overlays retain their custom particle-property communication while following upstream's deferred linked-list move updates. The shared Oagertz `pm_commons` declares the move-tracking arrays, allocated by `patch/tepper/amr/init_amr.f90`. The Oagertz hydro-parameter reader follows upstream's split solver/refinement readers while retaining its custom feedback and star-formation parameters.
 
+The Oagertz parameter module and reader accept upstream's `t_photo` and `sn_block_deposit` settings and defaults for namelist compatibility. These settings belong to `mom2`; Oagertz's feedback routines do not use them.
+
 Some overlay interactions are delicate. The READMEs document a `star`/`sink` plus `metal` conditional issue and warn to preserve allocation, loop, and preprocessor logic when updating files. Known Oagertz and restart issues are recorded in the subpatch READMEs and tracked at a high level in [TODO.md](TODO.md).
 
 See [oagertz/README](../patch/tepper/oagertz/README), [oagertz/dice/README](../patch/tepper/oagertz/dice/README), [oagertz/dice_restart/README](../patch/tepper/oagertz/dice_restart/README), and [oagertz/wh2007/README](../patch/tepper/oagertz/wh2007/README).
@@ -68,6 +70,8 @@ See [agama/README](../patch/tepper/agama/README), [agama/interface/README](../pa
 
 The custom `bin/Makefile_*` files select compatible overlay combinations and external options, including DICE/Nexus, restart loading, Oagertz feedback and yields, and AGAMA density or force modes. They are the integration layer for the patch groups above; use the Makefile indicated by the relevant model's configuration and patch README. The upstream default Makefile and the custom recipes have been periodically harmonized, so future upstream build changes may require updating these recipes.
 
+After upstream renamed the `write_gitinfo.f90` compiler definition to `BUILDPATCH`, the custom Makefiles pass `-DBUILDPATCH` while keeping their Make variable `PATCH` and overlay selection order unchanged.
+
 See [bin/README](../bin/README) for the listed configurations and example model pairings.
 
 ## Maintenance notes
@@ -77,4 +81,4 @@ See [bin/README](../bin/README) for the listed configurations and example model 
 - Restart/star-formation behavior, sink compatibility, and the `star`/`sink` plus `metal` conditionals have open questions or reported issues. See [TODO.md](TODO.md) and the specific patch READMEs for details. This overview does not claim those issues are resolved.
 - The TODO list also tracks broader documentation review and a future migration to RAMSES 2.
 
-This is an exploratory summary. No builds or tests were run while preparing it.
+This is an overview of the patch set. No builds or simulations were run while preparing the 30 November 2026 upstream update.
