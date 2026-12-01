@@ -9,7 +9,7 @@ This document summarizes the custom patch set in `patch/tepper` and how it relat
 - Latest upstream sync reviewed: `upstream/dev` advanced from `386c7742` to `8c7e33fd` (30 November 2026) and was integrated into local `dev` by merge commit `14c21a93`.
 - The merged source and `upstream/dev` share `8c7e33fd` as their latest common ancestor; the fork's overlay changes are maintained separately.
 
-The branch history includes repeated merges from upstream. In the direct source comparison against `upstream/dev`, the only difference outside the patch and build additions is `pm/feedback.f90`: two supernova energy expressions are multiplied by `f_esn`. The current evidence establishes the code difference, but not its origin or whether it was intended as a fork-specific change; see [TODO.md](TODO.md), item 1. Do not assume it is a custom behavior until that is traced.
+The branch history includes repeated merges from upstream. The fork's main `pm/feedback.f90` previously differed from `upstream/dev` by two `f_esn` multipliers inherited from the old stable history; these were removed from both the main source and the `patch/tepper/pm` overlay on 1 December 2026. The `pm` feedback overlay now differs from upstream only in its `output_dir` paths. Upstream still declares and reads `f_esn` for `patch/mom2`.
 
 ## Patch groups
 

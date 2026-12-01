@@ -6,6 +6,9 @@ Created
 
 	Last modified:
 
+    01 DEC 2026
+    Traced the f_esn multipliers in pm/feedback.f90 to Romain Teyssier's 2024 commit e8656168 on the old stable history, replayed in fork dev as 955bff55. Removed them from the fork's main pm/feedback.f90 and this overlay to match upstream/dev; this overlay retains its output_dir paths. Upstream still uses f_esn in patch/mom2.
+
     16 NOV 2026
     Updated init_sink.f90, sink_particle.f90, and pm_parameters.f90 with upstream's per-level AGN feedback reservoir and optional gas/particle dynamical-friction changes, while preserving custom sink restart and mass-damping behavior.
     User-reported: Makefile_DICEMULTIPATCH_GAS and Makefile_OAGERTZ_DICE_RESTARTPATCH_WH07 compiled and passed short smoke runs. These checks do not establish full restart compatibility or confirm every optional AGN/drag path was exercised; see ../../../.agents/TODO.md.
@@ -14,8 +17,7 @@ Created
     Updated feedback.f90, init_part.f90, output_part.f90, sink_particle.f90, star_formation.f90
     to the latest changes in the main Ramses repo
     ---------
-    IMPORTANT: Due to a weird circumstance this and the ramses_fork/pm copy of feedback.f90 makes use of f_esn, while the copy ramses/pm does not, even though both where pulled the same day from the main repo. No idea why.
-    I kept my copy as is since f_esn = 1 by default, and it appears to be part of read_hydro_parameters.f90 still.
+    At this update, this overlay and the fork's main pm/feedback.f90 still used f_esn in two energy calculations absent from upstream/dev. See the 01 DEC 2026 entry for the traced origin and resolution.
 
     25 SEP 2026
     Updated output_sink.f90, sink_particle.f90
