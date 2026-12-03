@@ -16,11 +16,12 @@ References use `section.item` numbers, with `section.item.subitem` for nested ta
   - [ ] **1.5.3** `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
   - [ ] **1.5.4** `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
 - [ ] **1.6** Automate upstream-update inventory and compile coverage: take the upstream changed-path list, find candidate overlay copies throughout `patch/tepper` independently of Makefile references, then map candidates to representative custom Makefiles by `PATCH` composition. Build in isolated trees or clean between configurations because `bin` artifacts are shared, and capture per-configuration results. Keep model-specific smoke simulations manual until representative remote test cases and feature settings are defined.
-- [ ] **1.7** Investigate `dice_restart` restart-state restoration, then use the findings to guide migration of its restart functionality:
-  - [ ] **1.7.1** Check why two snapshots may be written immediately after restart when only one is expected.
-  - [ ] **1.7.2** Determine whether `mcons` and `econs` resetting to zero on restart is a bug or intended diagnostic behavior.
-  - [ ] **1.7.3** Resolve the stellar-time issue: reading the restart time correctly can produce negative stellar masses, while resetting time to zero affects stellar ages and subsequent evolution. Investigate the related `Main step`/`nstep_coarse` issue and the README's note about missing patched `init_time.f90`.
-  - [ ] **1.7.4** Once restart behavior is understood, migrate the functionality from the old, no-longer-maintained `patch/init/restart` into `dev`, merge it with the DICE patch, and retain the additional features in `patch/tepper/dice_restart`.
+- [ ] **1.7** Investigate `dice_restart` restart-state restoration, using the original `patch/init/restart` as a reference before deciding whether any migration is needed. The original patch reportedly worked in its earlier RAMSES version; its behavior still needs evaluation against current `dev` and `oagertz`:
+  - [ ] **1.7.1** Trace how the original patch restores time and enters the simulation loop, then compare that path with `dice_restart`. The original used negative `nrestart` and patched `init_time.f90` and `adaptive_loop.f90`; `dice_restart` introduced `nrestart2` to avoid those patched routines. Identify which behavior, if any, was lost.
+  - [ ] **1.7.2** Resolve the stellar-time issue: reading the restart time correctly can produce negative stellar masses, while resetting time to zero affects stellar ages and subsequent evolution. Investigate the related `Main step`/`nstep_coarse` behavior using the comparison in 1.7.1.
+  - [ ] **1.7.3** Check why two snapshots may be written immediately after restart when only one is expected.
+  - [ ] **1.7.4** Determine whether `mcons` and `econs` resetting to zero on restart is a bug or intended diagnostic behavior.
+  - [ ] **1.7.5** After the comparison, decide whether to migrate restart functionality from the old, no-longer-maintained patch into `dev` and merge it with the DICE patch. Preserve the additional features in `patch/tepper/dice_restart` if making changes.
 
 ## 2. Future tasks
 
