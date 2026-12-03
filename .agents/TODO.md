@@ -12,18 +12,20 @@ References use `section.item` numbers, with `section.item.subitem` for nested ta
 - [ ] **1.4** Audit the patch READMEs against their corresponding upstream source files. For each overlay, verify that the README accurately describes the custom differences from upstream (separating them from synchronized upstream code), and update it where needed. Include relevant dependencies/interactions and any known issues, without duplicating details unnecessarily.
 - [ ] **1.5** Address additional bugs and uncertain behavior reported in READMEs:
   - [ ] **1.5.1** `pm`: Restarting with a sink when the previous run had no sinks reportedly fails if the expected `sink_XXXXX.csv` file is absent. The README says attempted changes may have fixed this; verify.
-  - [ ] **1.5.2** `dice_restart`: Check why two snapshots may be written immediately after restart when only one is expected.
-  - [ ] **1.5.3** `dice_restart`: Determine whether resetting `mcons` and `econs` to zero on restart is a bug or intended behavior.
-  - [ ] **1.5.4** `oagertz`: Verify whether `kinetic_feedback` should always use the Fe slot `zp(...,METAL_FE)` for `ZSN`.
-  - [ ] **1.5.5** `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
-  - [ ] **1.5.6** `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
+  - [ ] **1.5.2** `oagertz`: Verify whether `kinetic_feedback` should always use the Fe slot `zp(...,METAL_FE)` for `ZSN`.
+  - [ ] **1.5.3** `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
+  - [ ] **1.5.4** `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
 - [ ] **1.6** Automate upstream-update inventory and compile coverage: take the upstream changed-path list, find candidate overlay copies throughout `patch/tepper` independently of Makefile references, then map candidates to representative custom Makefiles by `PATCH` composition. Build in isolated trees or clean between configurations because `bin` artifacts are shared, and capture per-configuration results. Keep model-specific smoke simulations manual until representative remote test cases and feature settings are defined.
+- [ ] **1.7** Investigate `dice_restart` restart-state restoration, then use the findings to guide migration of its restart functionality:
+  - [ ] **1.7.1** Check why two snapshots may be written immediately after restart when only one is expected.
+  - [ ] **1.7.2** Determine whether `mcons` and `econs` resetting to zero on restart is a bug or intended diagnostic behavior.
+  - [ ] **1.7.3** Resolve the stellar-time issue: reading the restart time correctly can produce negative stellar masses, while resetting time to zero affects stellar ages and subsequent evolution. Investigate the related `Main step`/`nstep_coarse` issue and the README's note about missing patched `init_time.f90`.
+  - [ ] **1.7.4** Once restart behavior is understood, migrate the functionality from the old, no-longer-maintained `patch/init/restart` into `dev`, merge it with the DICE patch, and retain the additional features in `patch/tepper/dice_restart`.
 
 ## 2. Future tasks
 
 - [ ] **2.1** Merge nexus with dice, and remove unnecessary patches
-- [ ] **2.2** Migrate the restart functionality from the old, no-longer-maintained `patch/init/restart` into `dev`, merge it with the DICE patch, and retain the additional features in `patch/tepper/dice_restart`. The restart patch works except when stars are present: reading the restart time correctly can produce negative stellar masses, while resetting time to zero affects stellar ages and their subsequent evolution. Investigate the related `Main step`/`nstep_coarse` issue and the README's note about missing patched `init_time.f90`.
-- [ ] **2.3** MAJOR: Migration of patches to Ramses 2
+- [ ] **2.2** MAJOR: Migration of patches to Ramses 2
 
 ## 3. Completed
 
