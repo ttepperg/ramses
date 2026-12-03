@@ -43,6 +43,8 @@ See [dice/README](../patch/tepper/dice/README), [dice-legacy/README](../patch/te
 
 `patch/tepper/oagertz` maintains an overlay based on Oscar Agertz's RAMSES changes. The central features are stellar feedback and star formation, including metal yields and the extra star-particle properties `mpb` (birth mass) and `zp` (metallicity). Supporting changes span particle initialization, communication, output, AMR and hydro parameters, and feedback. Its files are maintained against upstream RAMSES, so the overlay includes synchronized upstream code alongside the Oagertz-specific behavior.
 
+The Fe and O slots in Oagertz particle and yield arrays use the named integer indices `METAL_FE` and `METAL_O`. This naming does not change the feedback prescription.
+
 Subdirectories select combinations or variants:
 
 - `oagertz/dice` and `oagertz/dice_restart` combine Oagertz behavior with Nexus/DICE loading and restart support.

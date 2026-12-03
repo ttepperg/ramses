@@ -484,7 +484,7 @@ subroutine feedbk(ind_grid,ind_part,ind_grid_part,ng,np,ilevel)
 !  ---------- metals is star and host cell
         ! imetal=Fe, imetal+1=O, this must hold strictly for Zsolar to be correct elsewhere
 
-        mett=2.09d0*zp(ind_part(j),2)+1.06d0*zp(ind_part(j),1) !---- Stellar metallicity, Asplund 2009
+        mett=2.09d0*zp(ind_part(j),METAL_O)+1.06d0*zp(ind_part(j),METAL_FE) !---- Stellar metallicity, Asplund 2009
         Zgas=(2.09d0*unew(indp(j),imetal+1)+1.06d0*unew(indp(j),imetal))/ &
              & max(unew(indp(j),1),smallr)/0.02d0              !---- Average, solar mix in gas (Asplund)
         Zgas=max(Zgas,0.0)
@@ -566,8 +566,8 @@ subroutine feedbk(ind_grid,ind_part,ind_grid_part,ng,np,ilevel)
                     meanmassM=min(meanmass,SNyieldmcap)                      !------ yields from very massive stars assumed to be same as
                     !mlossmetals(j,1)=mlossmetals(j,1)+numII*0.375d0*exp(-17.94d0/meanmassM)*scale_m/vol_loc(j)  !1=Fe  ------ Wosley & Heger (2007)
                     !mlossmetals(j,2)=mlossmetals(j,2)+numII*27.66d0*exp(-51.81d0/meanmassM)*scale_m/vol_loc(j)  !2=O ------ Wosley & Heger (2007)
-                    mlossmetals(j,1)=mlossmetals(j,1)+numII*SNII_Fe_yield(meanmassM,mettM)*scale_m/vol_loc(j) !1=Fe EDGE2
-                    mlossmetals(j,2)=mlossmetals(j,2)+numII*SNII_O_yield(meanmassM,mettM)*scale_m/vol_loc(j)  !2=O  EDGE2
+                    mlossmetals(j,METAL_FE)=mlossmetals(j,METAL_FE)+numII*SNII_Fe_yield(meanmassM,mettM)*scale_m/vol_loc(j) !1=Fe EDGE2
+                    mlossmetals(j,METAL_O)=mlossmetals(j,METAL_O)+numII*SNII_O_yield(meanmassM,mettM)*scale_m/vol_loc(j)  !2=O  EDGE2
                     mlossmetals(j,3)=mlossmetals(j,3)+numII*SNII_N_yield(meanmassM,mettM)*scale_m/vol_loc(j)  !3=N  EDGE2
                     mlossmetals(j,4)=mlossmetals(j,4)+numII*SNII_Mg_yield(meanmassM,mettM)*scale_m/vol_loc(j) !4=Mg EDGE2
                     mlossmetals(j,5)=mlossmetals(j,5)+numII*SNII_Al_yield(meanmassM,mettM)*scale_m/vol_loc(j) !5=Al EDGE2
@@ -633,8 +633,8 @@ subroutine feedbk(ind_grid,ind_part,ind_grid_part,ng,np,ilevel)
             ethermal(j)=ethermal(j)+NumSNIa*ESNIa/vol_loc(j)
 
             if(metal)then
-               mlossmetals(j,1)=mlossmetals(j,1)+NumSNIa*SNIaFe/vol_loc(j)             !1=Fe EDGE2
-               mlossmetals(j,2)=mlossmetals(j,2)+NumSNIa*SNIaO/vol_loc(j)              !2=O  EDGE2
+               mlossmetals(j,METAL_FE)=mlossmetals(j,METAL_FE)+NumSNIa*SNIaFe/vol_loc(j)             !1=Fe EDGE2
+               mlossmetals(j,METAL_O)=mlossmetals(j,METAL_O)+NumSNIa*SNIaO/vol_loc(j)              !2=O  EDGE2
                mlossmetals(j,3)=mlossmetals(j,3)+NumSNIa*SNIaN/vol_loc(j)              !3=N  EDGE2
                mlossmetals(j,4)=mlossmetals(j,4)+NumSNIa*SNIaMg/vol_loc(j)             !4=Mg EDGE2
                mlossmetals(j,5)=mlossmetals(j,5)+NumSNIa*SNIaAl/vol_loc(j)             !5=Al EDGE2
@@ -694,8 +694,8 @@ subroutine feedbk(ind_grid,ind_part,ind_grid_part,ng,np,ilevel)
            call fm_w(t1,t2,mett,theint)                                            !------- Get fraction os stellar mass lost in winds
            mloss(j)=mloss(j)+mpb(ind_part(j))*theint/vol_loc(j)
            if(metal)then !------ EDGE2
-              mlossmetals(j,1)=mlossmetals(j,1)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_Fe_yield(mett)/vol_loc(j) !1=Fe EDGE2
-              mlossmetals(j,2)=mlossmetals(j,2)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_O_yield(mett)/vol_loc(j)  !2=O  EDGE2
+              mlossmetals(j,METAL_FE)=mlossmetals(j,METAL_FE)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_Fe_yield(mett)/vol_loc(j) !1=Fe EDGE2
+              mlossmetals(j,METAL_O)=mlossmetals(j,METAL_O)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_O_yield(mett)/vol_loc(j)  !2=O  EDGE2
               mlossmetals(j,3)=mlossmetals(j,3)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_N_yield(mett)/vol_loc(j)  !3=N  EDGE2
               mlossmetals(j,4)=mlossmetals(j,4)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_Mg_yield(mett)/vol_loc(j) !4=Mg EDGE2
               mlossmetals(j,5)=mlossmetals(j,5)+(t2-t1)/twind*mpb(ind_part(j))*OBwind_Al_yield(mett)/vol_loc(j) !5=Al EDGE2
@@ -726,8 +726,8 @@ subroutine feedbk(ind_grid,ind_part,ind_grid_part,ng,np,ilevel)
            mloss(j)=mloss(j)+masslossW/vol_loc(j)
            if(metal)then                                                     !------ EDGE2
               numAGB=IMFKroupa(mstarmin,mstarmax,mpb(ind_part(j))/scale_m) ! Number of stars in mass range. Assumes instantaneous winds.
-              mlossmetals(j,1)=mlossmetals(j,1)+numAGB*AGB_Fe_yield(meanmass,mettM)*scale_m/vol_loc(j) !1=Fe EDGE2
-              mlossmetals(j,2)=mlossmetals(j,2)+numAGB*AGB_O_yield(meanmass,mettM)*scale_m/vol_loc(j)  !2=O  EDGE2
+              mlossmetals(j,METAL_FE)=mlossmetals(j,METAL_FE)+numAGB*AGB_Fe_yield(meanmass,mettM)*scale_m/vol_loc(j) !1=Fe EDGE2
+              mlossmetals(j,METAL_O)=mlossmetals(j,METAL_O)+numAGB*AGB_O_yield(meanmass,mettM)*scale_m/vol_loc(j)  !2=O  EDGE2
               mlossmetals(j,3)=mlossmetals(j,3)+numAGB*AGB_N_yield(meanmass,mettM)*scale_m/vol_loc(j)  !3=N  EDGE2
               mlossmetals(j,4)=mlossmetals(j,4)+numAGB*AGB_Mg_yield(meanmass,mettM)*scale_m/vol_loc(j) !4=Mg EDGE2
               mlossmetals(j,5)=mlossmetals(j,5)+numAGB*AGB_Al_yield(meanmass,mettM)*scale_m/vol_loc(j) !5=Al EDGE2
@@ -1211,7 +1211,7 @@ subroutine kinetic_feedback
                  end if
                  mSN(iSN)=mp(ipart)
                  sSN(iSN)=dble(-idp(ipart))*mstar
-                 if(metal)ZSN(iSN)=zp(ipart,1) ! ERIC Needs update
+                 if(metal)ZSN(iSN)=zp(ipart,METAL_FE) ! ERIC Needs update
                  ip=ip+1
                  ind_grid(ip)=igrid
                  ind_part(ip)=ipart

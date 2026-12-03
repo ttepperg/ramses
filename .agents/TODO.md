@@ -1,22 +1,23 @@
 # Tasks
 
-References use `section.item` numbers, with `section.item.subitem` for nested tasks. When a subitem moves to Completed, its former ID is recorded there; gaps preserve existing references.
+References use `section.item` numbers, with `section.item.subitem` for nested tasks. Numbers are renumbered within each section when tasks move to Completed.
 
 ## 1. Current tasks
 
 - [ ] **1.1** Validate the custom sink overlays after carrying forward upstream's per-level AGN feedback reservoir and optional gas/particle drag settings. In particular, check the interaction with the custom sink restart path and `init_sink.f90`, which was previously kept out of sync; runtime behavior still needs verification.
-- [ ] **1.2** Review the split `if (star.or.sink)` / `if (metal)` conditionals in the Oagertz patches and determine whether the split structure is needed. Preserve the existing splits until then; consult `src_orig` if useful.
+- [ ] **1.2** Review and resolve the related star/sink and metal conditional issues in the Oagertz patches:
+  - [ ] **1.2.1** Determine whether the split `if (star.or.sink)` / `if (metal)` structure is needed. Preserve the existing splits until then; consult `src_orig` if useful.
+  - [ ] **1.2.2** Resolve the sink.and.star + metal conflicting declarations.
 - [ ] **1.3** Refactor patches, removing unnecessary duplicates, e.g. read_params.f90, by expanding the patch's root read_params.f90; modify Makefiles accordingly
 - [ ] **1.4** Audit the patch READMEs against their corresponding upstream source files. For each overlay, verify that the README accurately describes the custom differences from upstream (separating them from synchronized upstream code), and update it where needed. Include relevant dependencies/interactions and any known issues, without duplicating details unnecessarily.
-- [ ] **1.5** Resolve the sink.and.star + metal conflicting declarations
-- [ ] **1.6** Address additional bugs and uncertain behavior reported in READMEs:
-  - [ ] **1.6.1** `pm`: Restarting with a sink when the previous run had no sinks reportedly fails if the expected `sink_XXXXX.csv` file is absent. The README says attempted changes may have fixed this; verify.
-  - [ ] **1.6.2** `dice_restart`: Check why two snapshots may be written immediately after restart when only one is expected.
-  - [ ] **1.6.3** `dice_restart`: Determine whether resetting `mcons` and `econs` to zero on restart is a bug or intended behavior.
-  - [ ] **1.6.5** `oagertz`: Verify whether `kinetic_feedback` should always use `zp(...,1)` for `ZSN`.
-  - [ ] **1.6.6** `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
-  - [ ] **1.6.7** `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
-- [ ] **1.7** Automate upstream-update inventory and compile coverage: take the upstream changed-path list, find candidate overlay copies throughout `patch/tepper` independently of Makefile references, then map candidates to representative custom Makefiles by `PATCH` composition. Build in isolated trees or clean between configurations because `bin` artifacts are shared, and capture per-configuration results. Keep model-specific smoke simulations manual until representative remote test cases and feature settings are defined.
+- [ ] **1.5** Address additional bugs and uncertain behavior reported in READMEs:
+  - [ ] **1.5.1** `pm`: Restarting with a sink when the previous run had no sinks reportedly fails if the expected `sink_XXXXX.csv` file is absent. The README says attempted changes may have fixed this; verify.
+  - [ ] **1.5.2** `dice_restart`: Check why two snapshots may be written immediately after restart when only one is expected.
+  - [ ] **1.5.3** `dice_restart`: Determine whether resetting `mcons` and `econs` to zero on restart is a bug or intended behavior.
+  - [ ] **1.5.4** `oagertz`: Verify whether `kinetic_feedback` should always use the Fe slot `zp(...,METAL_FE)` for `ZSN`.
+  - [ ] **1.5.5** `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
+  - [ ] **1.5.6** `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
+- [ ] **1.6** Automate upstream-update inventory and compile coverage: take the upstream changed-path list, find candidate overlay copies throughout `patch/tepper` independently of Makefile references, then map candidates to representative custom Makefiles by `PATCH` composition. Build in isolated trees or clean between configurations because `bin` artifacts are shared, and capture per-configuration results. Keep model-specific smoke simulations manual until representative remote test cases and feature settings are defined.
 
 ## 2. Future tasks
 
@@ -27,5 +28,5 @@ References use `section.item` numbers, with `section.item.subitem` for nested ta
 ## 3. Completed
 
 - [x] **3.1** Trace and remove the fork-only `f_esn` multipliers in `pm/feedback.f90` and `patch/tepper/pm/feedback.f90`; see `PATCHES.md` and the `pm` README for provenance.
-- [x] **3.2** Discuss whether to package the upstream-update workflow as a Codex skill. Decision: defer the skill; point `AGENTS.md` to the detailed workflow and document the separate pushes there. Keep task 1.7 open for mechanical automation, and reconsider a thin skill if future updates reveal missed steps.
-- [x] **3.3** (formerly **1.6.4**) `oagertz`: Audited `SNunit_out` and `SFunit_out` with diagnostics disabled. They are unset but never used while their respective diagnostic flag is false; no code change is needed. See the `oagertz` README. No disabled-diagnostics runtime test was run.
+- [x] **3.2** Discuss whether to package the upstream-update workflow as a Codex skill. Decision: defer the skill; point `AGENTS.md` to the detailed workflow and document the separate pushes there. Keep the automation task open, and reconsider a thin skill if future updates reveal missed steps.
+- [x] **3.3** `oagertz`: Audited `SNunit_out` and `SFunit_out` with diagnostics disabled. They are unset but never used while their respective diagnostic flag is false; no code change is needed. See the `oagertz` README. No disabled-diagnostics runtime test was run.

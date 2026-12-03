@@ -3,7 +3,7 @@ subroutine init_part
   use pm_commons
   use clfind_commons
   use tracer_utils, only: initialize_skip_loc
-  use hydro_parameters,only: nmetals ! ERIC
+  use hydro_parameters,only: nmetals,METAL_FE,METAL_O ! ERIC
   ! DICE patch
   use nexus_commons
   use cooling_module
@@ -1687,8 +1687,8 @@ contains
 !                         zp(ipart)  = zz(i)
 ! TTG: The following modification is relevant for gas particles only and is adapted from /Users/tepper/codes/ramses_agertz/ramses/patch/disc/condinit.f90; it assumes nmetals = 2 (note that zz is already scaled by ic_scale_metal):
                          ! Z ~ 2O+1Fe, Madau
-                         zp(ipart,1)  = ic_scale_metalFe * zz(i) !Iron
-                         zp(ipart,2)  = ic_scale_metalO  * zz(i) !Oxygen
+                         zp(ipart,METAL_FE)  = ic_scale_metalFe * zz(i) !Iron
+                         zp(ipart,METAL_O)  = ic_scale_metalO  * zz(i) !Oxygen
                       endif
                    endif
                    if(type_index.gt.2)then

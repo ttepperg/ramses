@@ -174,6 +174,8 @@ module hydro_parameters
   integer::ivirial2=imetal
   integer::ixion=imetal
   integer::ichem=imetal
+  integer,parameter::METAL_FE=1
+  integer,parameter::METAL_O=2
   integer::nmetals=2 !for Fe and O, =8 for EDGE, but 2 here. Hardcoded. 1=Fe, 2=O, 3=N, 4=Mg, 5=Al, 6=Si, 7=Eu, 8=C
 
   ! Artificial viscosity
