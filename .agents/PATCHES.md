@@ -6,8 +6,8 @@ This document summarizes the custom patch set in `patch/tepper` and how it relat
 
 - Fork remote: `origin` → `git@github.com:ttepperg/ramses.git`.
 - Upstream remote: `upstream` → `https://github.com/ramses-organisation/ramses.git`.
-- Latest upstream sync reviewed: `upstream/dev` advanced from `386c7742` to `8c7e33fd` (30 November 2026) and was integrated into local `dev` by merge commit `14c21a93`.
-- The merged source and `upstream/dev` share `8c7e33fd` as their latest common ancestor; the fork's overlay changes are maintained separately.
+- Latest upstream sync reviewed: `upstream/dev` advanced from `8c7e33fd` to `2e632180` (3 December 2026) and was integrated into local `dev` by merge commit `d96e1f76`.
+- The merged source and `upstream/dev` share `2e632180` as their latest common ancestor; the fork's overlay changes are maintained separately.
 
 The branch history includes repeated merges from upstream. The fork's main `pm/feedback.f90` previously differed from `upstream/dev` by two `f_esn` multipliers inherited from the old stable history; these were removed from both the main source and the `patch/tepper/pm` overlay on 1 December 2026. The `pm` feedback overlay now differs from upstream only in its `output_dir` paths. Upstream still declares and reads `f_esn` for `patch/mom2`.
 
@@ -72,6 +72,8 @@ The custom `bin/Makefile_*` files select compatible overlay combinations and ext
 
 After upstream renamed the `write_gitinfo.f90` compiler definition to `BUILDPATCH`, the custom Makefiles pass `-DBUILDPATCH` while keeping their Make variable `PATCH` and overlay selection order unchanged.
 
+The custom Makefiles retain GNU link-time optimization with `-flto` but omit `-fwhole-program`, matching upstream's merger-tree fix: that flag interfered with `MPI_IN_PLACE` in the unbinding/merger-tree path. The upstream source fixes are in main-tree `pm/merger_tree.f90` and `pm/unbinding.f90`; neither file has a `patch/tepper` overlay.
+
 See [bin/README](../bin/README) for the listed configurations and example model pairings.
 
 ## Maintenance notes
@@ -81,4 +83,4 @@ See [bin/README](../bin/README) for the listed configurations and example model 
 - Restart/star-formation behavior, sink compatibility, and the `star`/`sink` plus `metal` conditionals have open questions or reported issues. See [TODO.md](TODO.md) and the specific patch READMEs for details. This overview does not claim those issues are resolved.
 - The TODO list also tracks broader documentation review and a future migration to RAMSES 2.
 
-This is an overview of the patch set. No builds or simulations were run while preparing the 30 November 2026 upstream update.
+This is an overview of the patch set. No builds or simulations were run locally while preparing the 3 December 2026 upstream update.
