@@ -6,6 +6,9 @@ Created
 
 	Last modified:
 
+    03 DEC 2026
+    Audited SNunit_out and SFunit_out with diagnostics disabled. Each unit is assigned and opened only when its corresponding diagnostic flag is true, and all writes and flushes using that unit are guarded by the same flag. The units are unset when diagnostics are disabled, but are not used in that state; no code change was needed. This was a source review, not a disabled-diagnostics runtime test.
+
     01 DEC 2026
     Added upstream's mom2 parameter declarations and defaults to amr_parameters.f90, and their namelist entries to read_hydro_params.f90. The Oagertz feedback routines do not use these settings.
 
@@ -238,9 +241,6 @@ To-Do
 
 
 Bugs
-
-    - S*unit_out are not defined if SNdiagnostics = .false.
-	   -> ASSESS AND FIX if necessary
 
    - feedback.f90 / subroutine 'kinetic_feedback':
        variable 'ZSN' is hardcoded to use the first entry in 'zp', i.e. zp(...,1); not sure if this is correct!

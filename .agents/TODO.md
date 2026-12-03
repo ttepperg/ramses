@@ -1,6 +1,6 @@
 # Tasks
 
-References use `section.item` numbers, with `section.item.subitem` for nested tasks.
+References use `section.item` numbers, with `section.item.subitem` for nested tasks. When a subitem moves to Completed, its former ID is recorded there; gaps preserve existing references.
 
 ## 1. Current tasks
 
@@ -13,7 +13,6 @@ References use `section.item` numbers, with `section.item.subitem` for nested ta
   - [ ] **1.6.1** `pm`: Restarting with a sink when the previous run had no sinks reportedly fails if the expected `sink_XXXXX.csv` file is absent. The README says attempted changes may have fixed this; verify.
   - [ ] **1.6.2** `dice_restart`: Check why two snapshots may be written immediately after restart when only one is expected.
   - [ ] **1.6.3** `dice_restart`: Determine whether resetting `mcons` and `econs` to zero on restart is a bug or intended behavior.
-  - [ ] **1.6.4** `oagertz`: Check whether the `S*unit_out` variables are defined when `SNdiagnostics = .false.`; the README says they may not be.
   - [ ] **1.6.5** `oagertz`: Verify whether `kinetic_feedback` should always use `zp(...,1)` for `ZSN`.
   - [ ] **1.6.6** `agama`: Reproduce the reported `gravana.f90` restart failure when no potential file is present (model `mmw_m1_a_pcg_hyr`, restart at `output_00227`) and determine whether the `clean_stop` is expected.
   - [ ] **1.6.7** `agama/interface`: Investigate the small reported memory increase (less than 0.1 MB per `agama_initfromfile()` call) despite deleting the potential object.
@@ -29,3 +28,4 @@ References use `section.item` numbers, with `section.item.subitem` for nested ta
 
 - [x] **3.1** Trace and remove the fork-only `f_esn` multipliers in `pm/feedback.f90` and `patch/tepper/pm/feedback.f90`; see `PATCHES.md` and the `pm` README for provenance.
 - [x] **3.2** Discuss whether to package the upstream-update workflow as a Codex skill. Decision: defer the skill; point `AGENTS.md` to the detailed workflow and document the separate pushes there. Keep task 1.7 open for mechanical automation, and reconsider a thin skill if future updates reveal missed steps.
+- [x] **3.3** (formerly **1.6.4**) `oagertz`: Audited `SNunit_out` and `SFunit_out` with diagnostics disabled. They are unset but never used while their respective diagnostic flag is false; no code change is needed. See the `oagertz` README. No disabled-diagnostics runtime test was run.
